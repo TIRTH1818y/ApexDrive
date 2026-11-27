@@ -1,0 +1,30 @@
+name: Feature Request
+description: Suggest an improvement, new control, or telemetry parser for ApexDrive
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Target Component
+      options:
+        - ApexDrive Mobile (Android)
+        - ApexDrive Windows Hub (PC)
+        - WebSocket Protocol / Both
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem or use case does this solve?
+      placeholder: e.g. Adding layout JSON export or supporting another game's UDP telemetry...
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      placeholder: Describe how you envision this feature working.
+    validations:
+      required: true

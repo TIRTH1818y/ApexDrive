@@ -1,0 +1,51 @@
+name: Bug Report
+description: Report a problem in ApexDrive Mobile or ApexDrive Windows Hub
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve **ApexDrive**! Please check our [Troubleshooting Guide](https://github.com/TIRTH1818y/ApexDrive/blob/main/docs/TROUBLESHOOTING.md) first, then share details below.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Application
+      options:
+        - ApexDrive Mobile (Android)
+        - ApexDrive Windows Hub (PC)
+        - Both / Connection & Pairing
+        - Documentation
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Device, OS & Versions
+      description: Android model/version, Windows 10/11 version, and whether ViGEmBus is installed.
+      placeholder: "e.g. Android 13 / Windows 11 23H2 / ViGEmBus v1.22.0"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open Windows Hub and launch ...
+        2. On Android, tap ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: actual_vs_expected
+    attributes:
+      label: Expected vs Actual Behavior
+      placeholder: Describe what you expected to happen and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Hub Logs or Error Messages (Optional)
+      description: Use the Copy Logs button in Windows Hub -> Logs tab (remove private details if any).
+      render: text

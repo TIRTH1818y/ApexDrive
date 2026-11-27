@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Setup & Installation Guide
+    url: https://github.com/TIRTH1818y/ApexDrive/blob/main/docs/INSTALLATION.md
+    about: Step-by-step instructions for ViGEmBus driver, Firewall rules, Android APK, and Windows Hub
+  - name: Troubleshooting & FAQ
+    url: https://github.com/TIRTH1818y/ApexDrive/blob/main/docs/TROUBLESHOOTING.md
+    about: Fixes for Wi-Fi connection timeouts, QR scanning, Simulation mode, and steering calibration

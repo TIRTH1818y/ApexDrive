@@ -1,6 +1,21 @@
-# ApexDrive — Universal Wireless PC Gamepad & Controller
+<p align="center">
+  <img src="windows_hub/hub/assets/apexdrive_banner.png" alt="ApexDrive Banner" width="380" />
+</p>
 
-Turn your Android smartphone into a low-latency, customizable Xbox 360 / XInput PC controller and racing cockpit over Wi-Fi, mobile hotspot, or USB.
+<h1 align="center">ApexDrive — Universal Wireless PC Gamepad &amp; Controller</h1>
+
+<p align="center">
+  Turn your Android smartphone into a low-latency, customizable Xbox 360 / XInput PC controller and racing cockpit over Wi-Fi, mobile hotspot, or USB.
+</p>
+
+<p align="center">
+  <a href="https://github.com/TIRTH1818y/ApexDrive/actions/workflows/ci.yml"><img src="https://github.com/TIRTH1818y/ApexDrive/actions/workflows/ci.yml/badge.svg" alt="ApexDrive CI" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
+  <img src="https://img.shields.io/badge/Platform-Android%20%7C%20Windows%2010%2F11-0B66FF.svg" alt="Platform: Android | Windows 10/11" />
+  <a href="docs/PROTOCOL.md"><img src="https://img.shields.io/badge/Protocol-WebSocket%20v1.0-10B981.svg" alt="Protocol: WebSocket v1.0" /></a>
+</p>
+
+> Documentation Hub: [Docs Index](docs/README.md) · [Mobile App README](mobile/README.md) · [Windows Hub README](windows_hub/README.md) · [Installation Guide](docs/INSTALLATION.md)
 
 ---
 
@@ -247,11 +262,18 @@ ApexDrive/
 ├── .gitignore                    # Ignores build artifacts, binaries, secrets, IDE files
 ├── .gitattributes                # Cross-platform line endings & binary markers
 │
+├── .github/                      # GitHub Actions CI, templates & repository config
+│   ├── CODEOWNERS
+│   ├── PULL_REQUEST_TEMPLATE.md
+│   ├── ISSUE_TEMPLATE/
+│   └── workflows/ci.yml          # Automated Flutter + Python CI checks
+│
 ├── start_hub.bat                 # Windows launcher for Hub (Python or ApexDrive.exe)
 ├── INSTALL_BUS_DRIVER.bat        # Helper to launch ViGEmBusSetup_x64.msi if present
 ├── build_apk.bat                 # Builds compact split-per-abi Android release APKs
 │
-├── docs/
+├── docs/                         # Project documentation & diagrams
+│   ├── README.md                 # Documentation hub & guide index
 │   ├── ARCHITECTURE.md           # Component architecture & Mermaid diagrams
 │   ├── FEATURES.md               # Verified feature reference across both apps
 │   ├── INSTALLATION.md           # End-user & developer installation instructions

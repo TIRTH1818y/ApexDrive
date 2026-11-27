@@ -1,0 +1,105 @@
+name: ApexDrive CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  mobile-flutter:
+    name: Mobile App (Flutter Analyze & Test)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze Dart code
+        run: flutter analyze
+
+      - name: Run Flutter tests
+        run: flutter test
+
+  windows-hub:
+    name: Windows Hub (Python Tests)
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: windows_hub
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: windows_hub/requirements.txt
+
+      - name: Install Windows Hub dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt "PySide6-Essentials>=6.5.0"
+
+      - name: Run Windows Hub unit & integration tests
+        run: python -m unittest discover -s tests -v
+
+  docs-and-hygiene:
+    name: Docs Links & Binary Hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify Markdown links & reject unwanted binaries
+        run: |
+          python - << 'EOF'
+          import os, re, sys, subprocess
+          files = subprocess.check_output(['git', 'ls-files'], text=True).splitlines()
+          broken = []
+          for mf in [f for f in files if f.endswith('.md')]:
+              text = open(mf, encoding='utf-8').read()
+              base = os.path.dirname(mf)
+              for m in re.finditer(r'\[([^\]]+)\]\(([^)]+)\)', text):
+                  link = m.group(2).split('#')[0].strip()
+                  if not link or link.startswith(('http://', 'https://', 'mailto:')):
+                      continue
+                  target = os.path.normpath(os.path.join(base, link))
+                  if not os.path.exists(target):
+                      broken.append((mf, link))
+              for m in re.finditer(r'<(?:img|a)[^>]+(?:src|href)="([^"]+)"', text):
+                  link = m.group(1).split('#')[0].strip()
+                  if not link or link.startswith(('http://', 'https://', 'mailto:')):
+                      continue
+                  target = os.path.normpath(os.path.join(base, link))
+                  if not os.path.exists(target):
+                      broken.append((mf, link))
+          bad_bins = [f for f in files if f.lower().endswith(('.exe', '.apk', '.aab', '.msi', '.jks', '.keystore'))]
+          if broken:
+              print('Broken relative links:', broken)
+              sys.exit(1)
+          if bad_bins:
+              print('Disallowed binaries tracked:', bad_bins)
+              sys.exit(1)
+          print('Verified', len([f for f in files if f.endswith('.md')]), 'Markdown files and repo hygiene cleanly.')
+          EOF

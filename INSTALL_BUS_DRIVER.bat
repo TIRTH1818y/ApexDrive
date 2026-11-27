@@ -1,7 +1,7 @@
 @echo off
-title ApexDrive F1 - Install ViGEmBus Virtual Gamepad Driver
+title ApexDrive - Install ViGEmBus Virtual Gamepad Driver
 echo ========================================================
-echo   ApexDrive F1 - Installing ViGEmBus Virtual Gamepad Driver
+echo   ApexDrive - Installing ViGEmBus Virtual Gamepad Driver
 echo ========================================================
 echo.
 echo Windows will show a User Account Control (UAC) prompt asking:
