@@ -20,9 +20,9 @@ Windows requires a kernel-mode bus driver before PC games can recognize a virtua
 
 ### Step 2: Install & Run ApexDrive Windows Hub
 
-#### Option A — Using a Standalone Release Executable (`ApexDrive.exe`)
-1. Download `ApexDrive.exe` from GitHub Releases (if available) and double-click it to launch.
-2. Confirm the top status pill reads **Virtual Controller Active** (green).
+#### Option A — Using the Standalone Release Executable (`ApexDrive.exe`)
+1. Download [`ApexDrive.exe`](https://github.com/TIRTH1818y/ApexDrive/releases/latest/download/ApexDrive.exe) from [GitHub Releases](https://github.com/TIRTH1818y/ApexDrive/releases/latest) and double-click it to launch.
+2. Confirm the top status pill reads **Xbox Controller Ready** (green).
 
 #### Option B — Running from Source (Python 3.10+)
 1. Verify Python `3.10` or newer is installed (`python --version`).
@@ -62,9 +62,9 @@ netsh advfirewall firewall add rule name="ApexDrive Telemetry" dir=in action=all
 ## Part 2 — Android Phone Setup
 
 ### Option A — Installing Prebuilt Split APKs
-If downloading release APKs:
-- **`ApexDrive.apk`** (`arm64-v8a`) — For almost all modern Android phones.
-- **`ApexDrive-armeabi-v7a.apk`** — For older 32-bit Android devices.
+Download directly from [GitHub Releases](https://github.com/TIRTH1818y/ApexDrive/releases/latest):
+- [**`ApexDrive.apk`**](https://github.com/TIRTH1818y/ApexDrive/releases/latest/download/ApexDrive.apk) (`arm64-v8a`) — For almost all modern 64-bit Android phones.
+- [**`ApexDrive-armeabi-v7a.apk`**](https://github.com/TIRTH1818y/ApexDrive/releases/latest/download/ApexDrive-armeabi-v7a.apk) — For older 32-bit Android devices.
 
 Enable **Install unknown apps** if prompted by Android and open the APK to install.
 

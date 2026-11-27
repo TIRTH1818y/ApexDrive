@@ -10,12 +10,36 @@
 
 <p align="center">
   <a href="https://github.com/TIRTH1818y/ApexDrive/actions/workflows/ci.yml"><img src="https://github.com/TIRTH1818y/ApexDrive/actions/workflows/ci.yml/badge.svg" alt="ApexDrive CI" /></a>
+  <a href="https://github.com/TIRTH1818y/ApexDrive/releases/latest"><img src="https://img.shields.io/github/v/release/TIRTH1818y/ApexDrive?label=Download&color=4F8BFF" alt="Latest Release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
   <img src="https://img.shields.io/badge/Platform-Android%20%7C%20Windows%2010%2F11-0B66FF.svg" alt="Platform: Android | Windows 10/11" />
   <a href="docs/PROTOCOL.md"><img src="https://img.shields.io/badge/Protocol-WebSocket%20v1.0-10B981.svg" alt="Protocol: WebSocket v1.0" /></a>
 </p>
 
 > Documentation Hub: [Docs Index](docs/README.md) · [Mobile App README](mobile/README.md) · [Windows Hub README](windows_hub/README.md) · [Installation Guide](docs/INSTALLATION.md)
+
+---
+
+## Quick Downloads (Android APK &amp; Windows EXE)
+
+Download both ready-to-run installers directly from [GitHub Releases](https://github.com/TIRTH1818y/ApexDrive/releases/latest):
+
+| Application | Platform / Architecture | Direct Download |
+|---|---|---|
+| **ApexDrive Mobile App** *(Recommended)* | Android (64-bit `arm64-v8a`) | [**Download `ApexDrive.apk`**](https://github.com/TIRTH1818y/ApexDrive/releases/latest/download/ApexDrive.apk) |
+| **ApexDrive Mobile App** *(Legacy 32-bit)* | Android (32-bit `armeabi-v7a`) | [**Download `ApexDrive-armeabi-v7a.apk`**](https://github.com/TIRTH1818y/ApexDrive/releases/latest/download/ApexDrive-armeabi-v7a.apk) |
+| **ApexDrive Windows Hub** | Windows 10 / 11 (64-bit PC) | [**Download `ApexDrive.exe`**](https://github.com/TIRTH1818y/ApexDrive/releases/latest/download/ApexDrive.exe) |
+| **Xbox Virtual Controller Driver** *(Required on PC)* | Windows 10 / 11 (`ViGEmBus`) | [**Download `ViGEmBusSetup_x64.msi`**](https://github.com/nefarius/ViGEmBus/releases/latest) |
+
+> First install **ViGEmBus** and launch **`ApexDrive.exe`** on Windows, then install **`ApexDrive.apk`** on your Android phone and scan the QR code to play. See the [Installation Guide](docs/INSTALLATION.md) if Windows Firewall asks for permission.
+
+---
+
+## Preview Screenshots
+
+| ApexDrive Mobile (Landscape Controller) | ApexDrive Windows Hub (QR Pairing &amp; Status) |
+| :---: | :---: |
+| ![ApexDrive Mobile Controller](docs/images/mobile_controller.png) | ![ApexDrive Windows Hub](docs/images/windows_hub.png) |
 
 ---
 
@@ -262,11 +286,13 @@ ApexDrive/
 ├── .gitignore                    # Ignores build artifacts, binaries, secrets, IDE files
 ├── .gitattributes                # Cross-platform line endings & binary markers
 │
-├── .github/                      # GitHub Actions CI, templates & repository config
+├── .github/                      # GitHub Actions CI, Release & repository templates
 │   ├── CODEOWNERS
 │   ├── PULL_REQUEST_TEMPLATE.md
 │   ├── ISSUE_TEMPLATE/
-│   └── workflows/ci.yml          # Automated Flutter + Python CI checks
+│   └── workflows/
+│       ├── ci.yml                # Automated Flutter + Python CI checks
+│       └── release.yml           # Builds & publishes ApexDrive.apk + ApexDrive.exe releases
 │
 ├── start_hub.bat                 # Windows launcher for Hub (Python or ApexDrive.exe)
 ├── INSTALL_BUS_DRIVER.bat        # Helper to launch ViGEmBusSetup_x64.msi if present
@@ -281,7 +307,9 @@ ApexDrive/
 │   ├── PROTOCOL.md               # WebSocket JSON v1.0 protocol specification
 │   ├── TROUBLESHOOTING.md        # Step-by-step fixes for common issues
 │   ├── FAQ.md                    # Frequently asked questions
-│   └── images/                   # Screenshots & visual documentation assets
+│   └── images/
+│       ├── mobile_controller.png # Mobile landscape controller preview
+│       └── windows_hub.png       # Windows Desktop Hub preview
 │
 ├── mobile/                       # ApexDrive Mobile App (Flutter Android)
 │   ├── README.md                 # Mobile documentation
@@ -317,11 +345,10 @@ ApexDrive/
 
 ## Screenshots
 
-Place screenshots of the mobile Home screen, Landscape Controllers, Overlay Layout Editor, and Windows Hub inside [`docs/images/`](docs/images/) and link them here once captured:
+See the [Preview Screenshots](#preview-screenshots) at the top of this README or browse the raw image assets in [`docs/images/`](docs/images/):
 
-- **Mobile Home & Controllers:** *(capture screenshots and add to `docs/images/`)*
-- **Overlay Editor & Visual Button Library:** *(capture screenshots and add to `docs/images/`)*
-- **Windows Desktop Hub (Connect & Live Monitor):** *(capture screenshots and add to `docs/images/`)*
+- [`mobile_controller.png`](docs/images/mobile_controller.png) — ApexDrive Mobile Classic Gamepad landscape controller layout
+- [`windows_hub.png`](docs/images/windows_hub.png) — ApexDrive Windows Desktop Hub QR pairing & ViGEmBus status view
 
 ---
 

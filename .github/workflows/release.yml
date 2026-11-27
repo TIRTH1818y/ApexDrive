@@ -1,0 +1,107 @@
+name: Build & Publish ApexDrive Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to create or update (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build-mobile:
+    name: Build Android APKs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install Flutter packages & build split APKs
+        working-directory: mobile
+        run: |
+          flutter pub get
+          flutter build apk --release --split-per-abi --target-platform android-arm64,android-arm
+          mkdir -p ../release_apks
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk ../release_apks/ApexDrive.apk
+          cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk ../release_apks/ApexDrive-armeabi-v7a.apk
+
+      - name: Upload APK artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: apexdrive-android-apks
+          path: release_apks/*.apk
+
+  build-windows:
+    name: Build Windows Hub EXE
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: windows_hub/requirements.txt
+
+      - name: Install build & runtime dependencies
+        working-directory: windows_hub
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt "PySide6-Essentials>=6.5.0" pyinstaller
+
+      - name: Build ApexDrive.exe with PyInstaller
+        working-directory: windows_hub
+        run: pyinstaller --clean --noconfirm windows_hub.spec
+
+      - name: Upload Windows EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: apexdrive-windows-exe
+          path: windows_hub/dist/ApexDrive.exe
+
+  publish-release:
+    name: Publish GitHub Release Assets
+    needs: [build-mobile, build-windows]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download built artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Create or Update GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          name: "ApexDrive ${{ inputs.tag || github.ref_name }}"
+          generate_release_notes: true
+          body: |
+            ### Quick Downloads
+            - **Android (Modern 64-bit phones):** `ApexDrive.apk` (`arm64-v8a`)
+            - **Android (Older 32-bit phones):** `ApexDrive-armeabi-v7a.apk`
+            - **Windows 10/11 PC Hub:** `ApexDrive.exe` *(also requires [ViGEmBus](https://github.com/nefarius/ViGEmBus/releases) for Xbox 360 game input)*
+          files: |
+            release-assets/ApexDrive.apk
+            release-assets/ApexDrive-armeabi-v7a.apk
+            release-assets/ApexDrive.exe
