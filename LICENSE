@@ -19,3 +19,32 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+================================================================================
+THIRD-PARTY LICENSES AND NOTICES
+================================================================================
+
+ApexDrive includes and integrates third-party open-source components:
+
+1. vgamepad (windows_hub/hub/vgamepad/)
+   Copyright (c) Yannick Bouteiller
+   Licensed under the MIT License
+   https://github.com/yannbouteiller/vgamepad
+
+2. ViGEmClient / ViGEmBus (windows_hub/hub/vgamepad/win/vigem/client/)
+   Copyright (c) Nefarius Software Solutions e.U. / Benjamin Höglinger-Stelzer
+   Licensed under the 3-Clause BSD License
+   https://github.com/nefarius/ViGEmBus
+   https://github.com/nefarius/ViGEmClient
+   Note: The kernel-mode ViGEmBus driver installer is distributed separately and
+   is not covered by ApexDrive's MIT grant; installing ViGEmBus is subject to
+   its upstream BSD-3-Clause license.
+
+3. Python Dependencies (windows_hub/requirements.txt)
+   - websockets: BSD-3-Clause License
+   - qrcode: BSD License
+   - PySide6-Essentials (optional desktop GUI enhancement): LGPL-3.0-only / GPL
+
+4. Flutter & Dart Packages (mobile/pubspec.yaml)
+   Each package declared in mobile/pubspec.yaml and mobile/pubspec.lock remains
+   subject to its respective open-source license (primarily MIT / BSD-3-Clause).

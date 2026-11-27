@@ -1,0 +1,43 @@
+name: apexdrive_f1
+description: ApexDrive — Universal Wireless PC Gamepad & Controller.
+publish_to: 'none'
+version: 1.0.0+5
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management & Navigation
+  flutter_riverpod: ^2.5.1
+  go_router: ^13.2.1
+
+  # Network & Persistence
+  web_socket_channel: ^2.4.5
+  shared_preferences: ^2.2.3
+
+  # QR Pairing
+  mobile_scanner: ^7.3.0
+
+  # UI & Typography
+  cupertino_icons: ^1.0.8
+  flutter_colorpicker: ^1.0.3
+  google_fonts: ^6.2.1
+
+  # Motion Sensors
+  sensors_plus: ^5.0.1
+
+  # Utils
+  uuid: ^4.4.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icons/app_icon.png

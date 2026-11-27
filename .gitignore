@@ -1,0 +1,94 @@
+# ==============================================================================
+# ApexDrive — Repository Ignore Rules
+# ==============================================================================
+
+# ── OS & Editor Files ─────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+*.swp
+*.swo
+*~
+*.bak
+*.tmp
+*.log
+
+# JetBrains / Android Studio / VS Code
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# ── Secrets & Local Environment ───────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+**/key.properties
+**/google-services.json
+
+# ── Compiled Release Binaries & Driver Installers ─────────────────────────────
+# Distribute release installers/binaries via GitHub Releases, not Git history.
+*.exe
+*.apk
+*.aab
+*.apks
+*.ipa
+*.msi
+*.msix
+*.appx
+*.dll
+# Preserve bundled BSD-3-Clause ViGEmClient native shims required by windows_hub/hub/vgamepad
+!windows_hub/hub/vgamepad/win/vigem/client/x64/ViGEmClient.dll
+!windows_hub/hub/vgamepad/win/vigem/client/x86/ViGEmClient.dll
+
+# ── Python / Windows Hub (PyInstaller) ────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+.Python
+*.egg-info/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+venv/
+.venv/
+env/
+windows_hub/build/
+windows_hub/dist/
+windows_hub/*.log
+
+# ── Flutter / Dart / Android / Windows Runner (mobile/) ───────────────────────
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/.packages
+mobile/.pub-cache/
+mobile/.pub/
+mobile/build/
+mobile/coverage/
+mobile/doc/api/
+mobile/app.*.symbols
+mobile/app.*.map.json
+mobile/android/.gradle/
+mobile/android/.cxx/
+mobile/android/captures/
+mobile/android/local.properties
+mobile/android/app/debug/
+mobile/android/app/profile/
+mobile/android/app/release/
+mobile/windows/flutter/ephemeral/
+mobile/windows/x64/
+mobile/windows/x86/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates

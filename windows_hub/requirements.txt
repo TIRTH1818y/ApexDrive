@@ -1,0 +1,9 @@
+websockets>=12.0
+qrcode>=8.0
+
+# Optional: Real Xbox 360 controller emulation (requires ViGEmBus driver)
+# vgamepad>=0.1.0
+
+# Optional: Qt6 desktop interface (built-in native dark cockpit GUI runs out-of-the-box)
+# PySide6-Essentials>=6.5.0
+
